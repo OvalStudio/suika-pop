@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUIKA POP! — Juicy Orchard Physics Merge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-Screen Sunlit Orchard Botanical Canvas Backdrop -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ==================== ONBOARDING & TITLE SCREEN ==================== -->
+  <div id="screen-title" class="title-screen">
+    <div class="title-wrap">
+      <!-- Studio Illustrated Game Logo -->
+      <div class="logo-hero">
+        <img src="logo.svg" alt="SUIKA POP!" class="hero-logo-img" />
+        <div class="brand-kicker">ORCHARD PHYSICS ARCADE</div>
+      </div>
+
+      <!-- Visual Interactive Merge Preview (Real Fruit Art — Zero Emojis!) -->
+      <div class="onboard-board">
+        <div class="board-head">HOW TO PLAY</div>
+        <canvas id="onboard-merge-canvas" width="540" height="106"></canvas>
+        <div class="gesture-row">
+          <div class="g-pill">
+            <span class="g-ico g-coral">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d1e12" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v14M7 13l5 5 5-5"/></svg>
+            </span>
+            <span><strong>AIM &amp; DROP</strong><small>Click or Space</small></span>
+          </div>
+          <div class="g-pill">
+            <span class="g-ico g-gold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d1e12" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l2.6 5.4L20 9.2l-4 4 .9 5.6L12 16.2 7.1 18.8 8 13.2l-4-4 5.4-.8L12 3z" fill="#facc15"/></svg>
+            </span>
+            <span><strong>CHAIN MERGES</strong><small>Build Fever &amp; Energy</small></span>
+          </div>
+          <div class="g-pill">
+            <span class="g-ico g-mint">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d1e12" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h2M17 12h2M7.8 7.8l1.4 1.4M14.8 14.8l1.4 1.4M12 5v2M12 17v2M7.8 16.2l1.4-1.4M14.8 9.2l1.4-1.4"/></svg>
+            </span>
+            <span><strong>USE TOYS</strong><small>Shake, Wild &amp; Bomb</small></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactile 3D Arcade Mode CTAs -->
+      <div class="cta-row">
+        <button id="btn-start-classic" class="arcade-btn btn-coral">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span><strong>PLAY CLASSIC</strong><small>Endless relaxing high-score run</small></span>
+        </button>
+        <button id="btn-start-rush" class="arcade-btn btn-honey">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <span><strong>90s FEVER RUSH</strong><small>Fast drops · 2x Fever combos</small></span>
+        </button>
+      </div>
+
+      <div class="best-strip">
+        <span>CLASSIC BEST <strong id="title-best-classic">0</strong></span>
+        <span class="sep">·</span>
+        <span>RUSH BEST <strong id="title-best-rush">0</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN PLAY STAGE ==================== -->
+  <div id="screen-play" class="play-layout hidden">
+    <!-- Left Compact Sculpted Controls -->
+    <aside class="rail rail-left">
+      <button id="btn-home" class="brand-chip" title="Back to Title Screen">
+        <span class="chip-title">SUIKA<span>POP!</span></span>
+        <span id="ui-mode-tag" class="mode-tag">CLASSIC</span>
+      </button>
+
+      <div class="wood-card score-panel">
+        <div class="score-split">
+          <div>
+            <span class="k">SCORE</span>
+            <strong id="ui-score" class="v-score">0</strong>
+          </div>
+          <div class="divider"></div>
+          <div>
+            <span class="k">BEST</span>
+            <strong id="ui-best" class="v-best">0</strong>
+          </div>
+        </div>
+        <div id="rush-timer-row" class="rush-row hidden">
+          <span>TIME LEFT</span>
+          <strong id="ui-timer">01:30</strong>
+        </div>
+      </div>
+
+      <div class="wood-card next-panel">
+        <span class="k">NEXT FRUIT</span>
+        <canvas id="next-canvas" width="96" height="96"></canvas>
+        <div id="next-name" class="next-label">Cherry</div>
+      </div>
+
+      <div class="wood-card toys-panel">
+        <div class="toys-top">
+          <span class="k">TOY ENERGY</span>
+          <span id="ui-energy" class="energy-num">100%</span>
+        </div>
+        <div class="energy-track"><div id="ui-energy-fill" class="energy-fill"></div></div>
+
+        <button id="toy-shake" class="toy-btn" title="Shake Jar (Key: S)">
+          <span class="toy-svg t-orange">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d1e12" stroke-width="2.4" stroke-linecap="round"><path d="M4 9l2-3M4 15l2 3M20 9l-2-3M20 15l-2 3"/><rect x="8" y="6" width="8" height="12" rx="2" fill="#fed7aa"/></svg>
+          </span>
+          <span class="toy-copy"><strong>SHAKE JAR</strong><small>Rattle stack · 30%</small></span>
+        </button>
+
+        <button id="toy-rainbow" class="toy-btn" title="Rainbow Wild Orb (Key: W)">
+          <span class="toy-svg t-prism">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d1e12" stroke-width="2.3"><circle cx="12" cy="12" r="8" fill="#fef08a"/><path d="M12 7l1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5L12 7z" fill="#ff477e"/></svg>
+          </span>
+          <span class="toy-copy"><strong>WILD ORB</strong><small>Merge any · 50%</small></span>
+        </button>
+
+        <button id="toy-bomb" class="toy-btn" title="Pop Single Fruit (Key: B)">
+          <span class="toy-svg t-red">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d1e12" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="14" r="7" fill="#fda4af"/><path d="M15 8l3-3M18 5l2-1M17 3l1 2"/></svg>
+          </span>
+          <span class="toy-copy"><strong>FRUIT POP</strong><small>Zap 1 fruit · 40%</small></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Hero Orchard Glass Jar -->
+    <main class="center-stage">
+      <div class="stage-bar">
+        <div id="combo-banner" class="status-ribbon">Aim &amp; merge matching fruits!</div>
+        <div class="icon-group">
+          <button id="btn-mute" class="sq-btn" title="Toggle Audio">
+            <svg id="ico-vol-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+            <svg id="ico-vol-off" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+          </button>
+          <button id="btn-restart" class="sq-btn" title="Restart (R)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="jar-frame" class="jar-frame">
+        <canvas id="game-canvas" width="468" height="608"></canvas>
+
+        <!-- First-Drop Micro Onboarding Floating Cue -->
+        <div id="first-drop-cue" class="drop-cue">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg>
+          <span>SLIDE &amp; CLICK TO DROP</span>
+        </div>
+
+        <!-- Game Over Podium Modal -->
+        <div id="overlay-over" class="over-modal hidden">
+          <div class="over-card">
+            <div id="over-tag" class="over-tag">JAR FULL</div>
+            <h2 id="over-title">Sweet Harvest!</h2>
+            <canvas id="over-fruit-canvas" width="94" height="94"></canvas>
+            <div class="over-stats">
+              <div><span>SCORE</span><strong id="over-score">0</strong></div>
+              <div><span>BEST</span><strong id="over-best">0</strong></div>
+              <div><span>LARGEST</span><strong id="over-max-name">Apple</strong></div>
+            </div>
+            <div class="over-btns">
+              <button id="btn-play-again" class="arcade-btn btn-coral compact"><span><strong>PLAY AGAIN</strong></span></button>
+              <button id="btn-over-menu" class="arcade-btn btn-cream compact"><span><strong>MENU</strong></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Illustrated Evolution Wheel Panel -->
+    <aside class="rail rail-right">
+      <div class="wood-card evo-panel">
+        <span class="k">EVOLUTION LADDER</span>
+        <canvas id="evo-canvas" width="212" height="516"></canvas>
+      </div>
+    </aside>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

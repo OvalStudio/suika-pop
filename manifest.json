@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "SUIKA POP! — Juicy Fruit Physics Merge",
+  "short_name": "SUIKA POP!",
+  "version": "1.0.0",
+  "description": "Ultra-juicy kawaii fruit physics merge game inspired by the viral Watermelon hit! Shake the jar, drop Rainbow Wild-Orbs, chain combos, and craft the King Watermelon right in your browser.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Play SUIKA POP! in Browser",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
